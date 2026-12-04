@@ -1,19 +1,18 @@
 FROM ros:lyrical-ros-base
 
 SHELL ["/bin/bash", "-c"]
-WORKDIR /opt/lab3
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential cmake git libboost-thread-dev liblttng-ust-dev \
-    python3-colcon-common-extensions python3-matplotlib \
-    ros-lyrical-behaviortree-cpp ros-lyrical-controller-manager \
-    ros-lyrical-joint-state-broadcaster ros-lyrical-robot-state-publisher \
-    ros-lyrical-ros2controlcli ros-lyrical-rosidl-default-generators \
-    ros-lyrical-std-srvs ros-lyrical-tracetools-launch \
-    && apt-get clean && find /var/lib/apt/lists -type f -delete
+WORKDIR /opt/lab4
+RUN mkdir /tmp/lab4-apt \
+    && sed 's/^Components:.*/Components: main/' /etc/apt/sources.list.d/ubuntu.sources \
+        > /tmp/lab4-apt/ubuntu.sources \
+    && ln -s /etc/apt/sources.list.d/ros2.sources /tmp/lab4-apt/ros2.sources \
+    && apt-get update -o Dir::Etc::sourceparts=/tmp/lab4-apt \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        libboost-dev ros-lyrical-rtest \
+    && rm -rf /tmp/lab4-apt /var/lib/apt/lists/*
 
 COPY build.sh .
 COPY ros2_ws/src ros2_ws/src
-ENV LAB3_BUILD_ROOT=/opt/lab3-build
-RUN bash build.sh
+ENV LAB4_BUILD_ROOT=/opt/lab4-build
 
-CMD ["bash", "-lc", "source /opt/lab3-build/install/setup.bash && exec bash"]
+CMD ["bash", "build.sh", "test"]
