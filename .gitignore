@@ -7,6 +7,7 @@ ros2_ws/log/
 build/
 install/
 log/
+<<<<<<< Updated upstream
 
 # Editor and temporary files
 .vscode/
@@ -22,3 +23,6 @@ log/
 
 # Project build files that must remain tracked
 !**/CMakeLists.txt
+=======
+__pycache__/
+>>>>>>> Stashed changes
